@@ -37,10 +37,12 @@ with st.sidebar:
 
 if rows:
     df = pd.DataFrame(rows)
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
     c1.metric("Auto-resolved", f"{df['auto'].mean():.0%}")
     c2.metric("Decision accuracy", f"{df['correct'].mean():.0%}")
     c3.metric("Escalated to humans", int((~df['auto']).sum()))
+    auto_df = df[df["auto"]]
+    c4.metric("Auto-precision", f"{auto_df['correct'].mean():.0%}" if len(auto_df) else "n/a")
     st.subheader("Learning curve")
     df["auto_rate_(rolling 5)"] = df["auto"].astype(float).rolling(5, min_periods=1).mean()
     df["accuracy_(rolling 5)"] = df["correct"].astype(float).rolling(5, min_periods=1).mean()
